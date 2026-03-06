@@ -1,0 +1,28 @@
+COMANDOS USADOS PRACTICA I
+mkdir SOIII_sync
+cd SOIII_sync
+touch loraisy{1..100}.txt
+ls
+ls | wc -l
+rsync -avz . l20242207@192.168.203.132:/home/l20242207/ SOIII_sync 
+ssh l20242207@192.168.203.132
+ls
+cd SOIII_sync
+ls
+nano sync.sh
+#!/bin/bash
+rsync -avz /home/l20242207/SOIII_sync/ l20242207@192.168.203.132:/home/l20242207/SOIII_sync/
+chmod +x sync.sh
+ls -l
+./sync.sh
+toush prueba_sync.txt
+./sync.sh
+crontab -e
+* * * * * /home/l20242207/SOIII_sync/sync.sh
+cd SOIII_sync
+touch pruebas_cron.txt
+chmod +x /home/l20242207/SOIII_sync.sync.sh
+/home/l20242207/SOIII_sync.sync.sh
+ssh l20242207@192.168.203.132
+cd SOIII_sync
+ls
